@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -35,8 +35,9 @@
   <!-- ─────────────────────── HERO ─────────────────────── -->
   <section class="hero" id="inicio">
     <div class="hero-bg-image"></div>
-    <div class="hero-overlay"></div>
-    <div class="hero-particles" id="particles"></div>
+    <div class="mesh-bg"></div>
+    <div class="spotlight spotlight-1"></div>
+    <div class="spotlight spotlight-2"></div>
 
     <div class="hero-content">
       <div class="hero-badge">
@@ -45,7 +46,7 @@
       </div>
       <h1 class="hero-title">
         Tecnología que<br />
-        <span class="gradient-text">transforma</span><br />
+        <span class="text-gradient">transforma</span><br />
         tu mundo
       </h1>
       <p class="hero-subtitle">
@@ -57,10 +58,27 @@
           Explorar productos
           <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <a href="#nosotros" class="btn-secondary">
-          <span class="play-icon">▶</span>
-          Conocer más
-        </a>
+        <a href="#nosotros" class="btn-ghost">Conocer más</a>
+      </div>
+    </div>
+
+    <!-- Floating cards -->
+    <div class="hero-cards">
+      <div class="hero-card">
+        <div class="hcard-icon purple">💻</div>
+        <div class="hcard-body">
+          <strong>ProBook Ultra X1</strong>
+          <span>Laptop de próxima generación</span>
+        </div>
+        <span class="hcard-badge green">NUEVO</span>
+      </div>
+      <div class="hero-card">
+        <div class="hcard-icon cyan">🔊</div>
+        <div class="hcard-body">
+          <strong>SoundCore Pro X</strong>
+          <span>Audio Hi-Fi 360° con IA</span>
+        </div>
+        <span class="hcard-badge orange">HOT</span>
       </div>
     </div>
 
@@ -70,11 +88,41 @@
     </div>
   </section>
 
+  <!-- ─────────────────────── MARQUEE ─────────────────────── -->
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <div class="marquee-inner">
+        <span class="marquee-item">Laptops Pro</span>
+        <span class="marquee-item">Smartphones</span>
+        <span class="marquee-item">Audio Premium</span>
+        <span class="marquee-item">Estudio Profesional</span>
+        <span class="marquee-item">Accesorios Elite</span>
+        <span class="marquee-item">Soporte 24/7</span>
+        <span class="marquee-item">Garantía 5 años</span>
+        <span class="marquee-item">180+ Países</span>
+        <span class="marquee-item">250K Clientes</span>
+        <span class="marquee-item">IA Integrada</span>
+      </div>
+      <div class="marquee-inner" aria-hidden="true">
+        <span class="marquee-item">Laptops Pro</span>
+        <span class="marquee-item">Smartphones</span>
+        <span class="marquee-item">Audio Premium</span>
+        <span class="marquee-item">Estudio Profesional</span>
+        <span class="marquee-item">Accesorios Elite</span>
+        <span class="marquee-item">Soporte 24/7</span>
+        <span class="marquee-item">Garantía 5 años</span>
+        <span class="marquee-item">180+ Países</span>
+        <span class="marquee-item">250K Clientes</span>
+        <span class="marquee-item">IA Integrada</span>
+      </div>
+    </div>
+  </div>
+
   <!-- ─────────────────────── STATS ─────────────────────── -->
   <section class="stats">
     <div class="container">
       <div class="stats-grid">
-        <div class="stat-item" data-aos="fade-up" data-delay="0">
+        <div class="stat-item" data-aos="fade-up">
           <span class="stat-number" data-target="250">0</span><span class="stat-suffix">K+</span>
           <p>Clientes satisfechos</p>
         </div>
@@ -96,121 +144,233 @@
 
   <!-- ─────────────────────── PRODUCTOS ─────────────────────── -->
   <section class="products" id="productos">
+    <div class="mesh-bg"></div>
     <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Nuestros Productos</span>
-        <h2>Diseñados para <span class="gradient-text">liderar</span></h2>
+      <div class="section-header" data-aos="fade-up">
+        <span class="tag"><span class="tag-dot"></span>Nuestros Productos</span>
+        <h2>Diseñados para <span class="text-gradient">liderar</span></h2>
         <p>Cada dispositivo es una obra maestra de ingeniería y diseño contemporáneo.</p>
       </div>
 
-      <div class="products-grid">
+      <!-- Tabs -->
+      <div class="product-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="tab-all">Todos</button>
+        <button class="tab-btn" data-tab="tab-laptops">Laptops</button>
+        <button class="tab-btn" data-tab="tab-audio">Audio</button>
+        <button class="tab-btn" data-tab="tab-studio">Estudio</button>
+      </div>
 
-        <div class="product-card product-featured" data-aos="fade-up">
-          <div class="card-image">
-            <img src="imgs/Laptop.jpg" alt="Laptop premium" loading="lazy" />
-            <div class="card-overlay">
+      <!-- Panel: Todos -->
+      <div class="tab-panel active" id="tab-all">
+        <div class="products-grid">
+          <div class="product-card" data-aos="fade-up">
+            <div class="card-image">
+              <img src="imgs/Laptop.jpg" alt="Laptop premium" loading="lazy" />
               <span class="card-tag">Más vendido</span>
             </div>
-          </div>
-          <div class="card-body">
-            <span class="card-category">Computadoras</span>
-            <h3>ProBook Ultra X1</h3>
-            <p>Procesador de última generación, pantalla OLED 4K y batería de 20 horas para los profesionales más exigentes.</p>
-            <div class="card-footer">
-              <span class="price">$2,499 <small>USD</small></span>
-              <button class="btn-card">Ver detalles</button>
+            <div class="card-body">
+              <span class="card-category">Computadoras</span>
+              <h3>ProBook Ultra X1</h3>
+              <p>Procesador de última generación, pantalla OLED 4K y batería de 20 horas para los profesionales más exigentes.</p>
+              <div class="card-footer">
+                <span class="price">$2,499 <small>USD</small></span>
+                <button class="btn-card">Ver detalles</button>
+              </div>
             </div>
           </div>
-        </div>
-
-        <div class="product-card" data-aos="fade-up" data-delay="100">
-          <div class="card-image">
-            <img src="imgs/Smarthphones.jpg" alt="Smartphones" loading="lazy" />
-            <div class="card-overlay">
+          <div class="product-card" data-aos="fade-up" data-delay="100">
+            <div class="card-image">
+              <img src="imgs/Smarthphones.jpg" alt="Smartphones" loading="lazy" />
               <span class="card-tag">Nuevo</span>
             </div>
-          </div>
-          <div class="card-body">
-            <span class="card-category">Smartphones</span>
-            <h3>NexPhone 15 Pro</h3>
-            <p>Cámara de 200MP, pantalla dinámica 144Hz y chip cuántico de nueva generación.</p>
-            <div class="card-footer">
-              <span class="price">$1,299 <small>USD</small></span>
-              <button class="btn-card">Ver detalles</button>
+            <div class="card-body">
+              <span class="card-category">Smartphones</span>
+              <h3>NexPhone 15 Pro</h3>
+              <p>Cámara de 200MP, pantalla dinámica 144Hz y chip cuántico de nueva generación.</p>
+              <div class="card-footer">
+                <span class="price">$1,299 <small>USD</small></span>
+                <button class="btn-card">Ver detalles</button>
+              </div>
             </div>
           </div>
-        </div>
-
-        <div class="product-card" data-aos="fade-up" data-delay="200">
-          <div class="card-image">
-            <img src="imgs/bocinas.jpg" alt="Bocinas premium" loading="lazy" />
-            <div class="card-overlay">
+          <div class="product-card" data-aos="fade-up" data-delay="200">
+            <div class="card-image">
+              <img src="imgs/bocinas.jpg" alt="Bocinas premium" loading="lazy" />
               <span class="card-tag">Premium</span>
             </div>
-          </div>
-          <div class="card-body">
-            <span class="card-category">Audio</span>
-            <h3>SoundCore Pro X</h3>
-            <p>Audio Hi-Fi envolvente 360° con inteligencia artificial que adapta el sonido a tu entorno.</p>
-            <div class="card-footer">
-              <span class="price">$899 <small>USD</small></span>
-              <button class="btn-card">Ver detalles</button>
+            <div class="card-body">
+              <span class="card-category">Audio</span>
+              <h3>SoundCore Pro X</h3>
+              <p>Audio Hi-Fi envolvente 360° con inteligencia artificial que adapta el sonido a tu entorno.</p>
+              <div class="card-footer">
+                <span class="price">$899 <small>USD</small></span>
+                <button class="btn-card">Ver detalles</button>
+              </div>
             </div>
           </div>
-        </div>
-
-        <div class="product-card" data-aos="fade-up" data-delay="300">
-          <div class="card-image">
-            <img src="imgs/music-equip.jpg" alt="Equipo de música" loading="lazy" />
-            <div class="card-overlay">
+          <div class="product-card" data-aos="fade-up" data-delay="300">
+            <div class="card-image">
+              <img src="imgs/music-equip.jpg" alt="Equipo de música" loading="lazy" />
               <span class="card-tag">Exclusivo</span>
             </div>
-          </div>
-          <div class="card-body">
-            <span class="card-category">Estudio</span>
-            <h3>Studio Elite Suite</h3>
-            <p>Equipo de producción profesional con tecnología de cancelación de ruido cuántica y mezcla AI.</p>
-            <div class="card-footer">
-              <span class="price">$3,199 <small>USD</small></span>
-              <button class="btn-card">Ver detalles</button>
+            <div class="card-body">
+              <span class="card-category">Estudio</span>
+              <h3>Studio Elite Suite</h3>
+              <p>Equipo de producción profesional con cancelación de ruido cuántica y mezcla AI.</p>
+              <div class="card-footer">
+                <span class="price">$3,199 <small>USD</small></span>
+                <button class="btn-card">Ver detalles</button>
+              </div>
             </div>
           </div>
         </div>
-
       </div>
+
+      <!-- Panel: Laptops -->
+      <div class="tab-panel" id="tab-laptops">
+        <div class="products-grid">
+          <div class="product-card">
+            <div class="card-image">
+              <img src="imgs/Laptop.jpg" alt="Laptop" loading="lazy" />
+              <span class="card-tag">Más vendido</span>
+            </div>
+            <div class="card-body">
+              <span class="card-category">Computadoras</span>
+              <h3>ProBook Ultra X1</h3>
+              <p>Procesador de última generación, pantalla OLED 4K y batería de 20 horas.</p>
+              <div class="card-footer">
+                <span class="price">$2,499 <small>USD</small></span>
+                <button class="btn-card">Ver detalles</button>
+              </div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="card-image">
+              <img src="imgs/fondo-img-lap.jpg" alt="Laptop workspace" loading="lazy" />
+              <span class="card-tag">Pro</span>
+            </div>
+            <div class="card-body">
+              <span class="card-category">Workstation</span>
+              <h3>NexBook Studio Max</h3>
+              <p>Diseñada para creadores de contenido. GPU dedicada 16GB, pantalla ProMotion 120Hz.</p>
+              <div class="card-footer">
+                <span class="price">$3,899 <small>USD</small></span>
+                <button class="btn-card">Ver detalles</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel: Audio -->
+      <div class="tab-panel" id="tab-audio">
+        <div class="products-grid">
+          <div class="product-card">
+            <div class="card-image">
+              <img src="imgs/bocinas.jpg" alt="Bocinas" loading="lazy" />
+              <span class="card-tag">Premium</span>
+            </div>
+            <div class="card-body">
+              <span class="card-category">Audio</span>
+              <h3>SoundCore Pro X</h3>
+              <p>Audio Hi-Fi envolvente 360° con IA adaptativa. 40 horas de batería.</p>
+              <div class="card-footer">
+                <span class="price">$899 <small>USD</small></span>
+                <button class="btn-card">Ver detalles</button>
+              </div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="card-image">
+              <img src="imgs/music-equip.jpg" alt="Equipo" loading="lazy" />
+              <span class="card-tag">Exclusivo</span>
+            </div>
+            <div class="card-body">
+              <span class="card-category">Audiophile</span>
+              <h3>NexAudio HiFi 1000</h3>
+              <p>Auriculares de referencia con respuesta plana 20Hz–40kHz y DAC integrado 32bit.</p>
+              <div class="card-footer">
+                <span class="price">$1,499 <small>USD</small></span>
+                <button class="btn-card">Ver detalles</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel: Estudio -->
+      <div class="tab-panel" id="tab-studio">
+        <div class="products-grid">
+          <div class="product-card">
+            <div class="card-image">
+              <img src="imgs/music-equip.jpg" alt="Estudio" loading="lazy" />
+              <span class="card-tag">Exclusivo</span>
+            </div>
+            <div class="card-body">
+              <span class="card-category">Estudio</span>
+              <h3>Studio Elite Suite</h3>
+              <p>Equipo de producción profesional con cancelación de ruido cuántica y mezcla AI.</p>
+              <div class="card-footer">
+                <span class="price">$3,199 <small>USD</small></span>
+                <button class="btn-card">Ver detalles</button>
+              </div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="card-image">
+              <img src="imgs/mesa.jpg" alt="Mesa estudio" loading="lazy" />
+              <span class="card-tag">Bundle</span>
+            </div>
+            <div class="card-body">
+              <span class="card-category">Workspace</span>
+              <h3>Creator Desk Bundle</h3>
+              <p>Configuración completa para creadores: pantalla 4K, brazo articulado, iluminación LED y hub.</p>
+              <div class="card-footer">
+                <span class="price">$2,799 <small>USD</small></span>
+                <button class="btn-card">Ver detalles</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </div>
   </section>
 
-  <!-- ─────────────────────── BANNER FEATURE ─────────────────────── -->
+  <!-- ─────────────────────── FEATURE BANNER ─────────────────────── -->
   <section class="feature-banner">
-    <div class="feature-bg">
+    <div class="mesh-bg"></div>
+    <div class="spotlight spotlight-1"></div>
+    <div class="feature-img-right">
       <img src="imgs/fondo-img-lap.jpg" alt="Workspace" />
-      <div class="feature-overlay"></div>
     </div>
+    <div class="feature-overlay-gradient"></div>
     <div class="container">
       <div class="feature-content" data-aos="fade-right">
-        <span class="section-tag light">Experiencia Premium</span>
-        <h2>El futuro está<br /><span class="gradient-text-light">en tus manos</span></h2>
+        <span class="tag"><span class="tag-dot"></span>Experiencia Premium</span>
+        <h2>El futuro está<br /><span class="text-gradient">en tus manos</span></h2>
         <p>Cada pixel, cada hertz, cada byte — optimizado para entregarte la mejor experiencia tecnológica del mundo.</p>
         <ul class="feature-list">
           <li>
-            <span class="feature-icon">◈</span>
+            <span class="feature-icon">✓</span>
             Tecnología de punta con actualizaciones automáticas
           </li>
           <li>
-            <span class="feature-icon">◈</span>
+            <span class="feature-icon">✓</span>
             Soporte técnico especializado 24/7
           </li>
           <li>
-            <span class="feature-icon">◈</span>
+            <span class="feature-icon">✓</span>
             Garantía extendida de 5 años en todos los equipos
           </li>
           <li>
-            <span class="feature-icon">◈</span>
+            <span class="feature-icon">✓</span>
             Ecosistema integrado para todos tus dispositivos
           </li>
         </ul>
-        <a href="#productos" class="btn-primary mt">Descubrir más</a>
+        <a href="#productos" class="btn-primary mt">Descubrir más
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
       </div>
     </div>
   </section>
@@ -219,7 +379,7 @@
   <section class="about" id="nosotros">
     <div class="container">
       <div class="about-grid">
-        <div class="about-image" data-aos="fade-right">
+        <div data-aos="fade-right">
           <div class="about-img-wrapper">
             <img src="imgs/mesa.jpg" alt="Nuestro equipo" loading="lazy" />
             <div class="about-badge-float">
@@ -229,27 +389,27 @@
           </div>
         </div>
         <div class="about-content" data-aos="fade-left">
-          <span class="section-tag">Quiénes somos</span>
-          <h2>Apasionados por la <span class="gradient-text">tecnología</span></h2>
+          <span class="tag"><span class="tag-dot"></span>Quiénes somos</span>
+          <h2>Apasionados por la <span class="text-gradient">tecnología</span></h2>
           <p class="about-lead">Somos un equipo de visionarios, ingenieros y diseñadores comprometidos con llevar la innovación a cada rincón del mundo.</p>
           <p>Fundados en 2009, hemos evolucionado con el mercado global para ofrecer soluciones tecnológicas que no solo cumplen tus expectativas — las superan.</p>
           <div class="about-values">
             <div class="value-item">
-              <div class="value-icon">⬡</div>
+              <div class="value-icon-box">⬡</div>
               <div>
                 <strong>Innovación constante</strong>
                 <span>Investigamos y desarrollamos sin descanso</span>
               </div>
             </div>
             <div class="value-item">
-              <div class="value-icon">◈</div>
+              <div class="value-icon-box">◈</div>
               <div>
                 <strong>Calidad sin compromiso</strong>
                 <span>Materiales premium y procesos certificados</span>
               </div>
             </div>
             <div class="value-item">
-              <div class="value-icon">◇</div>
+              <div class="value-icon-box">◇</div>
               <div>
                 <strong>Diseño elegante</strong>
                 <span>Estética y funcionalidad en perfecta armonía</span>
@@ -263,42 +423,33 @@
 
   <!-- ─────────────────────── GALERÍA ─────────────────────── -->
   <section class="gallery" id="galeria">
+    <div class="mesh-bg"></div>
     <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Galería</span>
-        <h2>Tecnología que <span class="gradient-text">inspira</span></h2>
+      <div class="section-header" data-aos="fade-up">
+        <span class="tag"><span class="tag-dot"></span>Galería</span>
+        <h2>Tecnología que <span class="text-gradient">inspira</span></h2>
         <p>Un vistazo al ecosistema NexTech.</p>
       </div>
       <div class="gallery-grid">
-        <div class="gallery-item large" data-aos="zoom-in">
+        <div class="gallery-item large" data-aos="fade-up">
           <img src="imgs/mesa-gadgets.jpg" alt="Mesa de gadgets" loading="lazy" />
-          <div class="gallery-hover">
-            <span>Mesa de Productividad</span>
-          </div>
+          <div class="gallery-hover"><span>Mesa de Productividad</span></div>
         </div>
-        <div class="gallery-item" data-aos="zoom-in" data-delay="100">
+        <div class="gallery-item" data-aos="fade-up" data-delay="100">
           <img src="imgs/portada-technologis.jpg" alt="Tecnología" loading="lazy" />
-          <div class="gallery-hover">
-            <span>Mundo Conectado</span>
-          </div>
+          <div class="gallery-hover"><span>Mundo Conectado</span></div>
         </div>
-        <div class="gallery-item" data-aos="zoom-in" data-delay="200">
+        <div class="gallery-item" data-aos="fade-up" data-delay="200">
           <img src="imgs/bocinas.jpg" alt="Bocinas" loading="lazy" />
-          <div class="gallery-hover">
-            <span>Audio Premium</span>
-          </div>
+          <div class="gallery-hover"><span>Audio Premium</span></div>
         </div>
-        <div class="gallery-item" data-aos="zoom-in" data-delay="300">
+        <div class="gallery-item" data-aos="fade-up" data-delay="300">
           <img src="imgs/Smarthphones.jpg" alt="Smartphones" loading="lazy" />
-          <div class="gallery-hover">
-            <span>Últimos Modelos</span>
-          </div>
+          <div class="gallery-hover"><span>Últimos Modelos</span></div>
         </div>
-        <div class="gallery-item" data-aos="zoom-in" data-delay="400">
+        <div class="gallery-item" data-aos="fade-up" data-delay="400">
           <img src="imgs/music-equip.jpg" alt="Equipo de música" loading="lazy" />
-          <div class="gallery-hover">
-            <span>Estudio Profesional</span>
-          </div>
+          <div class="gallery-hover"><span>Estudio Profesional</span></div>
         </div>
       </div>
     </div>
@@ -307,9 +458,9 @@
   <!-- ─────────────────────── TESTIMONIOS ─────────────────────── -->
   <section class="testimonials">
     <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Testimonios</span>
-        <h2>Lo que dicen <span class="gradient-text">nuestros clientes</span></h2>
+      <div class="section-header" data-aos="fade-up">
+        <span class="tag"><span class="tag-dot"></span>Testimonios</span>
+        <h2>Lo que dicen <span class="text-gradient">nuestros clientes</span></h2>
       </div>
       <div class="testimonials-grid">
         <div class="testimonial-card" data-aos="fade-up">
@@ -325,7 +476,7 @@
         </div>
         <div class="testimonial-card featured-test" data-aos="fade-up" data-delay="100">
           <div class="stars">★★★★★</div>
-          <p>"Soy productor musical y el SoundCore Pro X superó todas mis expectativas. El audio es cristalino, los graves son profundos y la IA de adaptación es increíble."</p>
+          <p>"Soy productor musical y el SoundCore Pro X superó todas mis expectativas. El audio es cristalino, los graves profundos y la IA de adaptación es increíble."</p>
           <div class="testimonial-author">
             <div class="author-avatar">SR</div>
             <div>
@@ -335,8 +486,8 @@
           </div>
         </div>
         <div class="testimonial-card" data-aos="fade-up" data-delay="200">
-          <p>"El ecosistema NexTech es simplemente brillante. Mis dispositivos están perfectamente sincronizados. El servicio al cliente es de otro nivel."</p>
           <div class="stars">★★★★★</div>
+          <p>"El ecosistema NexTech es simplemente brillante. Mis dispositivos están perfectamente sincronizados y el servicio al cliente es de otro nivel."</p>
           <div class="testimonial-author">
             <div class="author-avatar">CL</div>
             <div>
@@ -351,14 +502,12 @@
 
   <!-- ─────────────────────── CTA ─────────────────────── -->
   <section class="cta-section" id="contacto">
-    <div class="cta-bg">
-      <img src="imgs/mesa-gadgets.jpg" alt="CTA background" />
-      <div class="cta-overlay"></div>
-    </div>
+    <div class="mesh-bg"></div>
+    <div class="cta-glow"></div>
     <div class="container">
       <div class="cta-content" data-aos="fade-up">
-        <span class="section-tag light">¿Listo para el siguiente nivel?</span>
-        <h2>Únete a la revolución <br/><span class="gradient-text-gold">tecnológica</span></h2>
+        <span class="tag"><span class="tag-dot"></span>¿Listo para el siguiente nivel?</span>
+        <h2>Únete a la revolución <br/><span class="text-gradient-orange">tecnológica</span></h2>
         <p>Sé el primero en conocer los lanzamientos exclusivos, ofertas premium y novedades del mundo tech.</p>
         <form class="cta-form" id="ctaForm">
           <div class="form-group">
@@ -371,9 +520,9 @@
           <small>Sin spam. Cancela cuando quieras. 🔒 100% privado.</small>
         </form>
         <div class="cta-features">
-          <span>✓ Acceso anticipado</span>
-          <span>✓ Descuentos exclusivos</span>
-          <span>✓ Soporte prioritario</span>
+          <span>Acceso anticipado</span>
+          <span>Descuentos exclusivos</span>
+          <span>Soporte prioritario</span>
         </div>
       </div>
     </div>
@@ -441,3 +590,4 @@
   <script src="animations.js"></script>
 </body>
 </html>
+

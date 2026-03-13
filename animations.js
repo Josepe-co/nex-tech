@@ -40,52 +40,7 @@
   });
 })();
 
-/* ── Hero particles ── */
-(function () {
-  const container = document.getElementById("particles");
-  if (!container) return;
-
-  const COLORS = [
-    "rgba(91,79,255,",
-    "rgba(0,207,255,",
-    "rgba(255,209,102,",
-    "rgba(255,255,255,",
-  ];
-
-  function createParticle() {
-    const p = document.createElement("div");
-    p.className = "particle";
-
-    const size = Math.random() * 6 + 2;
-    const x = Math.random() * 100;
-    const delay = Math.random() * 8;
-    const duration = Math.random() * 12 + 8;
-    const color = COLORS[Math.floor(Math.random() * COLORS.length)];
-    const opacity = Math.random() * 0.5 + 0.2;
-
-    p.style.cssText = `
-      width: ${size}px;
-      height: ${size}px;
-      left: ${x}%;
-      bottom: -20px;
-      background: ${color}${opacity});
-      box-shadow: 0 0 ${size * 3}px ${color}0.3);
-      animation-delay: ${delay}s;
-      animation-duration: ${duration}s;
-    `;
-    container.appendChild(p);
-
-    p.addEventListener("animationend", () => {
-      p.remove();
-      createParticle();
-    });
-  }
-
-  // Crear partículas iniciales
-  for (let i = 0; i < 30; i++) {
-    setTimeout(() => createParticle(), Math.random() * 5000);
-  }
-})();
+/* ── Hero particles — removed in v2 (dark/mesh redesign) ── */
 
 /* ── Scroll-triggered animations (AOS manual) ── */
 (function () {
@@ -356,4 +311,24 @@
   });
 })();
 
-console.log("%cNexTech 🚀 Landing Page Cargada", "color:#5B4FFF;font-weight:700;font-size:14px;");
+/* ── Product tabs ── */
+(function () {
+  const buttons = document.querySelectorAll(".tab-btn");
+  const panels  = document.querySelectorAll(".tab-panel");
+  if (!buttons.length) return;
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.tab;
+
+      buttons.forEach((b) => b.classList.remove("active"));
+      panels.forEach((p) => p.classList.remove("active"));
+
+      btn.classList.add("active");
+      const panel = document.getElementById(target);
+      if (panel) panel.classList.add("active");
+    });
+  });
+})();
+
+console.log("%cNexTech 🚀 Landing Page Cargada", "color:#6C63FF;font-weight:700;font-size:14px;");
